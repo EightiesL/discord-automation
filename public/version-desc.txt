@@ -1,0 +1,22 @@
+## What's New in 0.12.2
+
+### Signed updates in the app
+
+1. Check for updates in Settings > About and read release notes there or from the title bar when an update is available. The app can download and verify signed updates in the background, with progress shown for manual downloads.
+2. Choose when to restart and install. The app stops active quests, game simulations, and idle sessions before installing. On Windows, automatic downloads wait on metered connections by default, with an option to allow them.
+3. In-app installation supports Windows MSI and portable releases, Apple silicon macOS app bundles, and Linux x64 AppImages. Use the GitHub release link for Debian packages and other installations that need a manual update.
+4. Windows portable updates replace the app and its helper together and restore both if the replacement or relaunch fails.
+
+### Network proxy settings
+
+5. Choose the system proxy, a direct connection, or a custom HTTP, HTTPS, SOCKS5, or SOCKS5H proxy in Settings > Network. Optional proxy credentials are saved in the system credential store.
+6. See the effective route to Discord and test a connection before saving, with the exit IP and latency shown on success. New requests use the saved settings immediately.
+7. The selected route applies to Discord API and media requests, Global Quests, update checks and downloads, and web-based notifications. Local CDP connections stay direct.
+
+### Reliability and maintenance
+
+8. Improved recovery after system proxy changes. The app refreshes its connections when the route changes and can keep using the last known route if system proxy detection temporarily fails.
+9. Improved cleanup of Discord quest activity and game simulations before an update. The app pauses the quest queue while preparing to install. On startup, Discord RPC can retry a temporary connection failure up to three times, waiting 1, 2, and 4 seconds between attempts. A lost connection during an active session still requires a manual restart.
+10. Updated release packaging for in-app updates and added signature verification before publishing signed releases.
+11. Bumped the default Discord client build number to `683143`.
+12. Updated Vue to `3.5.46`, vue-i18n to `11.4.24`, Tauri API to `2.12.5`, Tauri CLI to `2.12.6`, Vite to `7.3.8`, and PostCSS to `8.5.34`, along with build, test, and other supporting dependencies.
