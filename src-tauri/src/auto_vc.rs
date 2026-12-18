@@ -141,7 +141,7 @@ impl AutoVcManager {
 
         // Try to leave the voice channel gracefully
         if let Some(config) = self.config.read().await.as_ref() {
-            let _ = self.leave_voice_channel(config.cdp_port).await;
+            let _ = self.leave_voice_channel_inner(config.cdp_port).await;
         }
 
         // Wait for task to finish
@@ -179,15 +179,6 @@ impl AutoVcManager {
             reconnect_count: self.reconnect_count.clone(),
             current_phase: self.current_phase.clone(),
         }
-    }
-
-    async fn set_error(&self, error: String) {
-        *self.current_phase.write().await = AutoVcPhase::Error;
-
-        let mut status = self.status.read().await.clone();
-        status.phase = AutoVcPhase::Error;
-        status.error = Some(error.clone());
-        *self.status.write().await = status.clone();
     }
 
     async fn leave_voice_channel_inner(&self, port: u16) -> Result<()> {
@@ -539,63 +530,6 @@ impl AutoVcManagerInner {
         if result.contains("Error") || result.contains("failed") || result.contains("Could not") {
             anyhow::bail!("Failed to join voice channel: {}", result);
         }
-
-        Ok(())
-    }
-
-    async fn leave_voice_channel(&self, port: u16) -> Result<()> {
-        let js_code = r#"
-            (async () => {
-                try {
-                    // Try to disconnect via Discord's internal API
-                    const webpackChunk = window.webpackChunkdiscord_app;
-                    if (!webpackChunk) {
-                        return "Discord webpack not found";
-                    }
-
-                    const req = webpackChunk.push([[Symbol()], {}, r => r]);
-                    webpackChunk.pop();
-
-                    for (const [, module] of Object.entries(req.c)) {
-                        try {
-                            const exports = module.exports;
-                            if (exports?.default?.disconnectFromVoice) {
-                                await exports.default.disconnectFromVoice();
-                                return "Disconnected via voice module";
-                            }
-                            if (exports?.disconnectFromVoice) {
-                                await exports.disconnectFromVoice();
-                                return "Disconnected via voice module";
-                            }
-                            if (exports?.default?.transitionToVoiceChannel) {
-                                await exports.default.transitionToVoiceChannel(null);
-                                return "Disconnected via transition";
-                            }
-                        } catch (e) {}
-                    }
-
-                    // Fallback: click disconnect button
-                    const disconnectBtn = document.querySelector('button[aria-label*="Disconnect"], button[aria-label*="Leave Voice"]');
-                    if (disconnectBtn) {
-                        disconnectBtn.click();
-                        return "Clicked disconnect button";
-                    }
-
-                    return "Could not find disconnect method";
-                } catch (e) {
-                    return "Error: " + e.message;
-                }
-            })()
-        "#;
-
-        let result = execute_js_via_primary_discord_target(port, js_code, true, 10).await?;
-
-        log(
-            LogLevel::Debug,
-            LogCategory::AutoVc,
-            &format!("Leave VC result: {}", result),
-            None,
-        );
 
         Ok(())
     }

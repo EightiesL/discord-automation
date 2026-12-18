@@ -275,7 +275,6 @@ impl AutoTyperManager {
             phase_ends_at: self.phase_ends_at.clone(),
             current_phase: self.current_phase.clone(),
             current_word: self.current_word.clone(),
-            reconnect_count: self.reconnect_count.clone(),
         }
     }
 }
@@ -304,7 +303,6 @@ struct AutoTyperManagerInner {
     phase_ends_at: Arc<AtomicU64>,
     current_phase: Arc<RwLock<AutoTyperPhase>>,
     current_word: Arc<RwLock<Option<String>>>,
-    reconnect_count: Arc<AtomicU32>,
 }
 
 impl AutoTyperManagerInner {
