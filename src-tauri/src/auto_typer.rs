@@ -3,15 +3,15 @@
 //! Implements a word scheduler with phases: sending1 -> waiting -> sending2 -> stopped
 //! Sends random words from a catalog at random intervals within configured min/max delay.
 
-use crate::cdp_client::{execute_js_via_primary_discord_target, get_primary_discord_target};
+use crate::cdp_client::execute_js_via_primary_discord_target;
 use crate::models::{AutoTyperConfig, AutoTyperPhase, AutoTyperStatus};
 use crate::logger::{log, LogCategory, LogLevel};
-use anyhow::{Context, Result};
+use anyhow::Result;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 use tauri::Emitter;
-use rand::{Rng, RngExt, SeedableRng, rngs::SmallRng};
+use rand::{RngExt, SeedableRng, rngs::SmallRng};
 use tokio::sync::{Mutex, RwLock};
 
 /// Auto Typer state manager
@@ -278,17 +278,6 @@ impl AutoTyperManager {
             reconnect_count: self.reconnect_count.clone(),
         }
     }
-
-    async fn set_error(&self, error: String) {
-        *self.current_phase.write().await = AutoTyperPhase::Error;
-        self.phase_ends_at.store(0, Ordering::SeqCst);
-
-        let mut status = self.status.read().await.clone();
-        status.phase = AutoTyperPhase::Error;
-        status.error = Some(error.clone());
-        status.phase_ends_at = None;
-        *self.status.write().await = status.clone();
-    }
 }
 
 impl AutoTyperManagerInner {
@@ -441,7 +430,6 @@ impl AutoTyperManagerInner {
 
             let elapsed = last_send.elapsed();
             let min_delay = Duration::from_millis(config.min_delay_ms as u64);
-            let max_delay = Duration::from_millis(config.max_delay_ms as u64);
 
             if elapsed < min_delay {
                 tokio::time::sleep(min_delay - elapsed).await;

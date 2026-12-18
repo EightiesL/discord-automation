@@ -2,10 +2,10 @@
 //!
 //! Joins a voice channel and maintains connection with auto-reconnect and AFK timeout handling.
 
-use crate::cdp_client::{execute_js_via_primary_discord_target, get_primary_discord_target};
+use crate::cdp_client::execute_js_via_primary_discord_target;
 use crate::models::{AutoVcConfig, AutoVcPhase, AutoVcStatus};
 use crate::logger::{log, LogCategory, LogLevel};
-use anyhow::{Context, Result};
+use anyhow::Result;
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -190,11 +190,6 @@ impl AutoVcManager {
         *self.status.write().await = status.clone();
     }
 
-    /// Leave voice channel (public wrapper for stop)
-    async fn leave_voice_channel(&self, port: u16) -> Result<()> {
-        self.leave_voice_channel_inner(port).await
-    }
-
     async fn leave_voice_channel_inner(&self, port: u16) -> Result<()> {
         let js_code = r#"
             (async () => {
@@ -314,7 +309,7 @@ impl AutoVcManagerInner {
                     );
 
                     // Monitor connection
-                    if let Err(e) = self.monitor_connection(&config, &app_handle).await {
+                    if let Err(e) = self.monitor_connection(&config).await {
                         log(
                             LogLevel::Warn,
                             LogCategory::AutoVc,
@@ -376,7 +371,7 @@ impl AutoVcManagerInner {
         Ok(())
     }
 
-    async fn monitor_connection(&self, config: &AutoVcConfig, app_handle: &tauri::AppHandle) -> Result<()> {
+    async fn monitor_connection(&self, config: &AutoVcConfig) -> Result<()> {
         let mut last_check = Instant::now();
         let check_interval = Duration::from_secs(10);
 

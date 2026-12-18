@@ -1,14 +1,14 @@
 <div align="center">
 
-<h1>Discord Quest Helper</h1>
+<h1>Discord Automator</h1>
 
 <p align="center">
-  <img src="src-tauri/icons/icon.png" alt="Discord Quest Helper logo" width="150">
+  <img src="src-tauri/icons/icon.png" alt="Discord Automator logo" width="150">
 </p>
 
-<p><strong>🎮 Automate your Discord Quests with one click</strong></p>
+<p><strong>🤖 Automate Discord quests, messages, and voice channels with one click</strong></p>
 
-<p>Complete Discord video, stream, and game quests automatically while you focus on what matters.</p>
+<p>Complete quests, send automated messages, join voice channels and AFK — all in one app while you focus on what matters.</p>
 
 <p>⭐ <strong>If you find this helpful, please give it a star!</strong> ⭐</p>
 
@@ -37,29 +37,29 @@ Download the latest build from [GitHub Releases](https://github.com/Masterain98/
 
 | Platform | Release file | Instructions |
 | --- | --- | --- |
-| Windows x64 Installer | `discord-quest-helper-Windows-x64-<version>-setup.msi` | Open the MSI installer. |
-| Windows x64 Portable | `discord-quest-helper-Windows-x64-<version>-portable.zip` | Extract the ZIP and run `discord-quest-helper.exe`. |
-| macOS Apple Silicon Installer | `discord-quest-helper-MacOS-arm64-<version>.dmg` | Open the DMG and drag the app to Applications. If macOS blocks it, run the quarantine-removal command below. |
-| Linux x86_64 Installer | `discord-quest-helper-Linux-x86_64-<version>.deb` | Install the Debian package with the command below. |
-| Linux x86_64 Portable | `discord-quest-helper-Linux-x86_64-<version>.AppImage` | Make the AppImage executable and run it with the commands below. |
+| Windows x64 Installer | `discord-automator-Windows-x64-<version>-setup.msi` | Open the MSI installer. |
+| Windows x64 Portable | `discord-automator-Windows-x64-<version>-portable.zip` | Extract the ZIP and run `discord-automator.exe`. |
+| macOS Apple Silicon Installer | `discord-automator-MacOS-arm64-<version>.dmg` | Open the DMG and drag the app to Applications. If macOS blocks it, run the quarantine-removal command below. |
+| Linux x86_64 Installer | `discord-automator-Linux-x86_64-<version>.deb` | Install the Debian package with the command below. |
+| Linux x86_64 Portable | `discord-automator-Linux-x86_64-<version>.AppImage` | Make the AppImage executable and run it with the commands below. |
 
 On macOS, remove the quarantine attribute if needed:
 
 ```bash
-xattr -cr "/Applications/Discord Quest Helper.app"
+xattr -cr "/Applications/Discord Automator.app"
 ```
 
 On Linux, install the Debian package like this:
 
 ```bash
-sudo apt install ./discord-quest-helper-Linux-x86_64-<version>.deb
+sudo apt install ./discord-automator-Linux-x86_64-<version>.deb
 ```
 
 Or run the portable AppImage like this:
 
 ```bash
-chmod +x discord-quest-helper-Linux-x86_64-<version>.AppImage
-./discord-quest-helper-Linux-x86_64-<version>.AppImage
+chmod +x discord-automator-Linux-x86_64-<version>.AppImage
+./discord-automator-Linux-x86_64-<version>.AppImage
 ```
 
 If an older AppImage becomes blank after login and logs `GStreamer element autoaudiosink not found`, see [Linux AppImage troubleshooting](docs/linux-appimage-compatibility.md). Rebuilt packages include the media plugins used by animated reward previews.
@@ -73,10 +73,12 @@ If an older AppImage becomes blank after login and logs `GStreamer element autoa
 > [!TIP]
 > Local token detection supports standard Discord, Canary, PTB, Equibop, Legcord, Vesktop, ArmCord, and WebCord profiles on Windows, Linux, and macOS, including supported Linux Flatpak profiles. CDP installation discovery still supports official Discord and Vesktop. Portable installations and custom data directories may require CDP or manual login. See [local token extraction](docs/token-extraction.md) for storage layouts and limits.
 
-### Complete Quests
+### Automate
 
-- **Video/Stream:** Click **Start Quest** on an incomplete quest.
+- **Quests:** Click **Start Quest** on an incomplete quest — video, stream, or game.
 - **Game:** Open **Game Simulator**, select a game, then create and run a simulated game.
+- **Auto Typer:** Send automated messages on a schedule or interval across servers.
+- **Auto VC:** Join voice channels and stay AFK — keeps your presence active without any effort.
 
 ## ✨ Features
 
@@ -85,6 +87,8 @@ If an older AppImage becomes blank after login and logs `GStreamer element autoa
 - 🐧 **Linux Desktop Support** — Available as an x86_64 AppImage or Debian package.
 - 🎮 **Zero-Download Game Simulation** — Complete game quests without downloading or installing the actual game.
 - 📺 **Video & Stream Automation** — Start once and let quest progress update in the background.
+- ⌨️ **Auto Typer** — Automated message sending across channels on schedules or intervals.
+- 🔊 **Auto VC / AFK** — Join voice channels and stay connected without manual effort.
 - 🔍 **Advanced Quest Filters** — Filter by reward type, completion status, and more.
 - 👥 **Multi-Account Support** — Manage multiple Discord accounts in one app.
 - 🌏 **Multi-language** — English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Russian, Spanish, German, French, Indonesian, Polish, Portuguese, Thai, Turkish, and Vietnamese.
@@ -95,9 +99,9 @@ If an older AppImage becomes blank after login and logs `GStreamer element autoa
 |:-----:|:----:|
 | ![Login](https://github.com/user-attachments/assets/a67369e9-7bd5-46ca-afdc-f16e54f64824) | ![Home](https://github.com/user-attachments/assets/bde65569-c4e0-4d0e-971a-a28ab9f38468) |
 
-| Multi-Account | Game Simulator |
-|:-------------:|:--------------:|
-| ![Multi-Account](https://github.com/user-attachments/assets/0abcfd9e-5716-451a-ba5e-bac38b7324f5) | ![Game Simulator](https://github.com/user-attachments/assets/d1f9d481-39f6-4bef-8b4a-9bf90c9ad4e3) |
+| Multi-Account | Game Simulator | Auto Typer | Auto VC |
+|:-------------:|:--------------:|:----------:|:-------:|
+| ![Multi-Account](https://github.com/user-attachments/assets/0abcfd9e-5716-451a-ba5e-bac38b7324f5) | ![Game Simulator](https://github.com/user-attachments/assets/d1f9d481-39f6-4bef-8b4a-9bf90c9ad4e3) | *Coming soon* | *Coming soon* |
 
 | Quest Progress | Settings |
 |:--------------:|:--------:|
@@ -106,15 +110,15 @@ If an older AppImage becomes blank after login and logs `GStreamer element autoa
 ## 🏗️ Architecture
 
 ```text
-Discord Quest Helper
+Discord Automator
 ├─ Frontend (src/) — Vue 3, Vite, TypeScript, and Pinia
-│  ├─ My Tasks, Global Quests, Game Simulator, Settings, Discord Console, and Debug
+│  ├─ My Tasks, Global Quests, Game Simulator, Auto Typer, Auto VC, Settings, Discord Console, and Debug
 │  ├─ Account state, quest grouping and queues, and progress display
 │  └─ Typed Tauri command wrappers in src/api/
 │
 ├─ Desktop backend (src-tauri/) — Tauri 2 and Rust
 │  ├─ Discord REST client, local account detection, and session management
-│  ├─ Quest execution, game simulation, idle sessions, and process cleanup
+│  ├─ Quest execution, game simulation, auto typing, voice channel AFK, idle sessions, and process cleanup
 │  ├─ Proxy settings, system credential storage, and Discord media loading
 │  ├─ System, Telegram, Discord, and custom webhook notifications
 │  └─ Signed update downloads, package verification, and installation
@@ -130,7 +134,7 @@ Discord Quest Helper
    └─ GitHub Releases — release notes and update packages
 ```
 
-The frontend calls Rust commands and receives progress events over Tauri IPC. The backend uses the selected proxy settings for Discord API and media requests, the Global Quests catalog, web-based notifications, and update checks and downloads. Chrome DevTools Protocol (CDP) sessions connect directly to local Discord or Vesktop clients.
+The frontend calls Rust commands and receives progress events over Tauri IPC. The backend handles quest execution, auto typing, voice channel AFK, proxy settings, Discord media loading, notifications, and update management. Chrome DevTools Protocol (CDP) sessions connect directly to local Discord or Vesktop clients.
 
 Explore the codebase with [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Masterain98/discord-quest-helper)
 
