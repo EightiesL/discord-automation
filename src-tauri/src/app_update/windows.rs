@@ -785,7 +785,7 @@ fn show_recovery_error() {
     use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR, MB_OK};
     unsafe {
         MessageBoxW(None, w!("The interrupted update could not be restored. Close any other copies and reopen the app. The update backups are in .dqh-update."),
-            w!("Discord Quest Helper"), MB_OK | MB_ICONERROR);
+            w!("Discord Automator"), MB_OK | MB_ICONERROR);
     }
 }
 
@@ -794,8 +794,8 @@ pub(super) fn show_committed_startup_error() {
         MessageBoxW, MB_ICONERROR, MB_OK, MB_SETFOREGROUND,
     };
     unsafe {
-        MessageBoxW(None, w!("The update was installed, but the app could not open its window. Reopen Discord Quest Helper from its usual location."),
-            w!("Discord Quest Helper"), MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
+        MessageBoxW(None, w!("The update was installed, but the app could not open its window. Reopen Discord Automator from its usual location."),
+            w!("Discord Automator"), MB_OK | MB_ICONERROR | MB_SETFOREGROUND);
     }
 }
 

@@ -148,7 +148,7 @@ fn runtime_data_root() -> Option<PathBuf> {
 fn legacy_helper_path() -> Option<PathBuf> {
     Some(
         runtime_data_root()?
-            .join("Discord Quest Helper")
+            .join("Discord Automator")
             .join("discord-cdp-launcher"),
     )
 }

@@ -1,8 +1,8 @@
 {
   "general": {
-    "title": "Discord Quest Helper",
+    "title": "Discord Automator",
     "subtitle": "Dasbor untuk mengelola Discord Quests Anda",
-    "welcome": "Selamat datang di Discord Quest Helper",
+    "welcome": "Selamat datang di Discord Automator",
     "login_prompt": "Masuk dengan akun Discord Anda untuk mulai mengelola misi Anda.",
     "theme": {},
     "logout": "Keluar",

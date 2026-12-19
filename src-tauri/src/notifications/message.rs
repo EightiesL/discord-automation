@@ -39,7 +39,7 @@ pub(super) fn render(event: &NotificationEvent, generic_test: bool) -> Message {
         event: event.clone(),
         title: labels[key]
             .as_str()
-            .unwrap_or("Discord Quest Helper")
+            .unwrap_or("Discord Automator")
             .into(),
         detail: if generic_test {
             labels["test_body"]
@@ -102,9 +102,9 @@ impl Message {
     }
     pub fn footer(&self) -> String {
         if self.is_test {
-            format!("Discord Quest Helper · {}", self.label("message_test"))
+            format!("Discord Automator · {}", self.label("message_test"))
         } else {
-            "Discord Quest Helper".into()
+            "Discord Automator".into()
         }
     }
     pub fn plain_body(&self) -> String {

@@ -1,4 +1,4 @@
-# Discord Quest Helper - Build Script
+# Discord Automator - Build Script
 # This script builds and packages the portable version of the application
 
 param(
@@ -13,7 +13,7 @@ $ProjectRoot = $PSScriptRoot
 Set-Location $ProjectRoot
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "  Discord Quest Helper Build Script" -ForegroundColor Cyan
+Write-Host "  Discord Automator Build Script" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 

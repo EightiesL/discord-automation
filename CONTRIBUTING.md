@@ -1,4 +1,4 @@
-# Contributing to Discord Quest Helper
+# Contributing to Discord Automator
 
 Thank you for your interest in contributing! This guide will help you get started.
 

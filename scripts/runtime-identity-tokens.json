@@ -4,7 +4,7 @@
     "macosSigningEnabled": false
   },
   "identity": {
-    "publicName": "Discord Quest Helper",
+    "publicName": "Discord Automator",
     "publicBinary": "discord-quest-helper",
     "bundleIdentifier": "com.masterain.discord-quest-helper",
     "mainBinary": "meridian",

@@ -3356,7 +3356,7 @@ fn unix_runtime_data_root() -> Result<std::path::PathBuf, String> {
 #[cfg(target_os = "macos")]
 fn legacy_unix_cdp_launcher_path() -> Result<std::path::PathBuf, String> {
     Ok(unix_runtime_data_root()?
-        .join("Discord Quest Helper")
+        .join("Discord Automator")
         .join("discord-cdp-launcher"))
 }
 
@@ -3680,7 +3680,7 @@ mod bundled_cdp_launcher_tests {
     #[test]
     fn locates_external_binary_next_to_packaged_main_executable() {
         for relative_main in [
-            "Discord Quest Helper.app/Contents/MacOS/meridian",
+            "Discord Automator.app/Contents/MacOS/meridian",
             "appimage-mount/usr/bin/meridian",
             "deb-root/usr/bin/meridian",
         ] {
@@ -3752,7 +3752,7 @@ mod bundled_cdp_launcher_tests {
 
 #[cfg(target_os = "windows")]
 fn add_windows_cdp_launcher_install_dirs(candidate_dirs: &mut Vec<std::path::PathBuf>) {
-    const PRODUCT_DIR: &str = "Discord Quest Helper";
+    const PRODUCT_DIR: &str = "Discord Automator";
 
     for var_name in ["ProgramFiles", "ProgramW6432", "ProgramFiles(x86)"] {
         if let Some(root) = std::env::var_os(var_name) {
@@ -3968,7 +3968,7 @@ $Shortcut = $WshShell.CreateShortcut($ShortcutPath)
 $Shortcut.TargetPath = '{launcher_path}'
 $Shortcut.Arguments = '{args}'
 $Shortcut.WorkingDirectory = '{launcher_dir}'
-$Shortcut.Description = 'Launch Discord with CDP enabled for Discord Quest Helper'
+$Shortcut.Description = 'Launch Discord with CDP enabled for Discord Automator'
 $Shortcut.IconLocation = '{launcher_path},0'
 $Shortcut.Save()
 [Console]::Out.WriteLine($ShortcutPath)
@@ -4232,7 +4232,7 @@ mod desktop_entry_tests {
     #[test]
     fn keeps_existing_launcher_port_and_channel_during_dev_refresh() {
         let desktop = r#"[Desktop Entry]
-Exec="/opt/Discord Quest Helper/discord-cdp-launcher" --port 9444 --channel canary
+Exec="/opt/Discord Automator/discord-cdp-launcher" --port 9444 --channel canary
 "#;
         assert_eq!(
             linux_cdp_launcher_options_from_desktop(desktop),

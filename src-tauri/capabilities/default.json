@@ -1,7 +1,7 @@
 {
     "$schema": "../gen/schemas/capabilities.json",
     "identifier": "default",
-    "description": "Default capabilities for the Discord Quest Helper app",
+    "description": "Default capabilities for the Discord Automator app",
     "windows": [
         "main"
     ],

@@ -21,7 +21,7 @@ pub fn send(
         }
         let registration = windows_registry::CURRENT_USER
             .create(format!("Software\\Classes\\AppUserModelId\\{AUMID}"))?;
-        registration.set_string("DisplayName", "Discord Quest Helper")?;
+        registration.set_string("DisplayName", "Discord Automator")?;
         registration.set_string("IconUri", icon.to_string_lossy().as_ref())?;
 
         // Build text through DOM nodes so quest names cannot inject toast XML.
@@ -85,7 +85,7 @@ mod tests {
         let registration = windows_registry::CURRENT_USER.open("Software\\Classes\\AppUserModelId\\com.masterain.discord-quest-helper.notifications").unwrap();
         assert_eq!(
             registration.get_string("DisplayName").unwrap(),
-            "Discord Quest Helper"
+            "Discord Automator"
         );
     }
 }

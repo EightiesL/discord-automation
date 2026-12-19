@@ -1,8 +1,8 @@
 {
   "general": {
-    "title": "Discord Quest Helper",
+    "title": "Discord Automator",
     "subtitle": "Discord 任务管理面板",
-    "welcome": "欢迎使用 Discord Quest Helper",
+    "welcome": "欢迎使用 Discord Automator",
     "login_prompt": "登录您的 Discord 账号以开始管理任务。",
     "theme": {},
     "logout": "退出登录",

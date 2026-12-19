@@ -19,7 +19,7 @@ pub fn send(
             .body(body)
             .image_path(&image.to_string_lossy());
         #[cfg(target_os = "linux")]
-        notification.appname("Discord Quest Helper").auto_icon();
+        notification.appname("Discord Automator").auto_icon();
         if notification.show().is_ok() {
             return Ok(());
         }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Discord Quest Helper - macOS Build Script
+# Discord Automator - macOS Build Script
 # This script builds and packages the application for macOS
 
 set -Eeuo pipefail
@@ -18,7 +18,7 @@ GRAY='\033[0;90m'
 NC='\033[0m' # No Color
 
 echo -e "${CYAN}========================================${NC}"
-echo -e "${CYAN}  Discord Quest Helper Build Script${NC}"
+echo -e "${CYAN}  Discord Automator Build Script${NC}"
 echo -e "${CYAN}  (macOS)${NC}"
 echo -e "${CYAN}========================================${NC}"
 echo ""

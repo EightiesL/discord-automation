@@ -1,8 +1,8 @@
 {
   "general": {
-    "title": "Discord Quest Helper",
+    "title": "Discord Automator",
     "subtitle": "แดชบอร์ดสำหรับจัดการ Discord Quests ของคุณ",
-    "welcome": "ยินดีต้อนรับสู่ Discord Quest Helper",
+    "welcome": "ยินดีต้อนรับสู่ Discord Automator",
     "login_prompt": "เข้าสู่ระบบด้วยบัญชี Discord ของคุณเพื่อเริ่มจัดการภารกิจของคุณ",
     "theme": {},
     "logout": "ออกจากระบบ",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2.0.0",
-  "productName": "Discord Quest Helper",
+  "productName": "Discord Automator",
   "mainBinaryName": "discord-quest-helper",
   "version": "0.12.2",
   "identifier": "com.masterain.discord-quest-helper",
@@ -15,7 +15,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Discord Quest Helper",
+        "title": "Discord Automator",
         "width": 1200,
         "height": 800,
         "minWidth": 800,

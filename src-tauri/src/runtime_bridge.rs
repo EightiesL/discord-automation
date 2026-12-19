@@ -373,7 +373,7 @@ mod tests {
         ));
         let source_dir = root.join("source");
         let data_root = root.join("data");
-        let legacy_dir = root.join("Discord Quest Helper");
+        let legacy_dir = root.join("Discord Automator");
         fs::create_dir_all(&source_dir).unwrap();
         fs::create_dir_all(&legacy_dir).unwrap();
         let source = source_dir.join("waybridge-test-target");

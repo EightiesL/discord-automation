@@ -1,8 +1,8 @@
 {
   "general": {
-    "title": "Discord Quest Helper",
+    "title": "Discord Automator",
     "subtitle": "Tableau de bord pour gérer votre Discord Quests",
-    "welcome": "Bienvenue dans Discord Quest Helper",
+    "welcome": "Bienvenue dans Discord Automator",
     "login_prompt": "Connectez-vous avec votre compte Discord pour commencer à gérer vos quêtes.",
     "theme": {},
     "logout": "Déconnexion",

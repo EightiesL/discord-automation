@@ -13,7 +13,7 @@
 <p>⭐ <strong>If you find this helpful, please give it a star!</strong> ⭐</p>
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue.svg)](https://github.com/Masterain98/discord-quest-helper/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](https://github.com/Masterain98/discord-quest-helper/releases)
 [![Tauri](https://img.shields.io/badge/tauri-2-blue.svg)](https://tauri.app/)
 [![Vue](https://img.shields.io/badge/vue-3.5-green.svg)](https://vuejs.org/)
 [![Rust](https://img.shields.io/badge/rust-1.70%2B-orange.svg)](https://www.rust-lang.org/)
@@ -39,30 +39,6 @@ Download the latest build from [GitHub Releases](https://github.com/Masterain98/
 | --- | --- | --- |
 | Windows x64 Installer | `discord-automator-Windows-x64-<version>-setup.msi` | Open the MSI installer. |
 | Windows x64 Portable | `discord-automator-Windows-x64-<version>-portable.zip` | Extract the ZIP and run `discord-automator.exe`. |
-| macOS Apple Silicon Installer | `discord-automator-MacOS-arm64-<version>.dmg` | Open the DMG and drag the app to Applications. If macOS blocks it, run the quarantine-removal command below. |
-| Linux x86_64 Installer | `discord-automator-Linux-x86_64-<version>.deb` | Install the Debian package with the command below. |
-| Linux x86_64 Portable | `discord-automator-Linux-x86_64-<version>.AppImage` | Make the AppImage executable and run it with the commands below. |
-
-On macOS, remove the quarantine attribute if needed:
-
-```bash
-xattr -cr "/Applications/Discord Automator.app"
-```
-
-On Linux, install the Debian package like this:
-
-```bash
-sudo apt install ./discord-automator-Linux-x86_64-<version>.deb
-```
-
-Or run the portable AppImage like this:
-
-```bash
-chmod +x discord-automator-Linux-x86_64-<version>.AppImage
-./discord-automator-Linux-x86_64-<version>.AppImage
-```
-
-If an older AppImage becomes blank after login and logs `GStreamer element autoaudiosink not found`, see [Linux AppImage troubleshooting](docs/linux-appimage-compatibility.md). Rebuilt packages include the media plugins used by animated reward previews.
 
 ### Sign in
 
@@ -71,7 +47,7 @@ If an older AppImage becomes blank after login and logs `GStreamer element autoa
 3. **Manual Input** — enter a token directly when the other methods are unavailable.
 
 > [!TIP]
-> Local token detection supports standard Discord, Canary, PTB, Equibop, Legcord, Vesktop, ArmCord, and WebCord profiles on Windows, Linux, and macOS, including supported Linux Flatpak profiles. CDP installation discovery still supports official Discord and Vesktop. Portable installations and custom data directories may require CDP or manual login. See [local token extraction](docs/token-extraction.md) for storage layouts and limits.
+> Local token detection supports standard Discord, Canary, PTB, Equibop, Legcord, Vesktop, ArmCord, and WebCord profiles on Windows. CDP installation discovery still supports official Discord and Vesktop. Portable installations and custom data directories may require CDP or manual login. See [local token extraction](docs/token-extraction.md) for storage layouts and limits.
 
 ### Automate
 
@@ -84,7 +60,6 @@ If an older AppImage becomes blank after login and logs `GStreamer element autoa
 
 - ⚡ **Flexible Login** — Auto-detect supported local Discord profiles, connect through CDP, or enter a token manually.
 - 🖥️ **Discord & Vesktop Support** — Select the desktop client or installation used for CDP login, including custom paths.
-- 🐧 **Linux Desktop Support** — Available as an x86_64 AppImage or Debian package.
 - 🎮 **Zero-Download Game Simulation** — Complete game quests without downloading or installing the actual game.
 - 📺 **Video & Stream Automation** — Start once and let quest progress update in the background.
 - ⌨️ **Auto Typer** — Automated message sending across channels on schedules or intervals.
@@ -142,7 +117,7 @@ Explore the codebase with [![Ask DeepWiki](https://deepwiki.com/badge.svg)](http
 
 - **Tokens are kept in memory by the helper** — The app does not intentionally persist your Discord token to disk.
 - **Encrypted local extraction** — Auto-detection reads supported Discord profiles through platform-native protection where available.
-- **Platform-native credentials** — Windows DPAPI, macOS Keychain, and Linux Secret Service are used by the local extraction paths.
+- **Platform-native credentials** — Windows DPAPI is used by the local extraction paths.
 - **HTTPS for Discord API requests** — Network requests use secure HTTPS connections.
 - **Sanitized diagnostics** — Logs and debug exports redact sensitive tokens and account data where applicable.
 
