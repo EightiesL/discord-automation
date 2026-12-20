@@ -39,8 +39,8 @@ function compareVersions(a: number[], b: number[]): number {
     return 0
 }
 
-const RELEASES = 'https://github.com/Masterain98/discord-quest-helper/releases'
-const API = 'https://api.github.com/repos/Masterain98/discord-quest-helper/releases'
+const RELEASES = 'https://github.com/EightiesL/discord-automation/releases'
+const API = 'https://api.github.com/repos/EightiesL/discord-automation/releases'
 const CHECK_INTERVAL = 6 * 60 * 60 * 1000
 
 export const useVersionStore = defineStore('version', () => {

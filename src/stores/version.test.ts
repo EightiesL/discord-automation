@@ -26,7 +26,7 @@ function status(overrides: Record<string, unknown> = {}) {
     return {
         current_version: '0.12.1',
         release: { tag_name: '0.13.0', body: '## Changes' },
-        page: 'https://github.com/Masterain98/discord-quest-helper/releases/tag/0.13.0',
+        page: 'https://github.com/EightiesL/discord-automation/releases/tag/0.13.0',
         size: 100,
         can_download: true,
         ready: false,

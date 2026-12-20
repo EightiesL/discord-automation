@@ -16,7 +16,7 @@ use url::Url;
 #[cfg(windows)]
 pub(crate) mod windows;
 
-const REPOSITORY: &str = "Masterain98/discord-quest-helper";
+const REPOSITORY: &str = "EightiesL/discord-automation";
 const PUBLIC_KEY: Option<&str> = option_env!("DQH_UPDATE_PUBLIC_KEY");
 const MAX_PACKAGE_SIZE: u64 = 512 * 1024 * 1024;
 const CURRENT_RELEASE: &str = include_str!("../../public/version.txt");

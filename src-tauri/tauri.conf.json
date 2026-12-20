@@ -50,7 +50,7 @@
   },
   "plugins": {
     "updater": {
-      "endpoints": ["https://api.github.com/repos/Masterain98/discord-quest-helper/releases"],
+      "endpoints": ["https://api.github.com/repos/EightiesL/discord-automation/releases"],
       "pubkey": "",
       "requireSignedVersion": true,
       "windows": {

@@ -1283,9 +1283,9 @@ pub(crate) async fn fetch_global_quest_dataset(
 #[tauri::command]
 pub(crate) async fn fetch_github_releases(prerelease: bool) -> CommandResult<serde_json::Value> {
     let url = if prerelease {
-        "https://api.github.com/repos/Masterain98/discord-quest-helper/releases"
+        "https://api.github.com/repos/EightiesL/discord-automation/releases"
     } else {
-        "https://api.github.com/repos/Masterain98/discord-quest-helper/releases/latest"
+        "https://api.github.com/repos/EightiesL/discord-automation/releases/latest"
     };
     fetch_public_json(url, "application/vnd.github.v3+json").await
 }
