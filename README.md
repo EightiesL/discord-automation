@@ -13,11 +13,11 @@
 <p>⭐ <strong>If you find this helpful, please give it a star!</strong> ⭐</p>
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](https://github.com/Masterain98/discord-quest-helper/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](https://github.com/EightiesL/discord-automation/releases)
 [![Tauri](https://img.shields.io/badge/tauri-2-blue.svg)](https://tauri.app/)
 [![Vue](https://img.shields.io/badge/vue-3.5-green.svg)](https://vuejs.org/)
 [![Rust](https://img.shields.io/badge/rust-1.70%2B-orange.svg)](https://www.rust-lang.org/)
-[![GitHub Release](https://img.shields.io/github/v/release/Masterain98/discord-quest-helper?label=latest%20release&color=41b883)](https://github.com/Masterain98/discord-quest-helper/releases/latest)
+[![GitHub Release](https://img.shields.io/github/v/release/EightiesL/discord-automation?label=latest%20release&color=41b883)](https://github.com/EightiesL/discord-automation/releases/latest)
 
 <br>
 
@@ -33,7 +33,7 @@
 
 ### Download & Run
 
-Download the latest build from [GitHub Releases](https://github.com/Masterain98/discord-quest-helper/releases/latest).
+Download the latest build from [GitHub Releases](https://github.com/EightiesL/discord-automation/releases/latest).
 
 | Platform | Release file | Instructions |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Discord Automator
 
 The frontend calls Rust commands and receives progress events over Tauri IPC. The backend handles quest execution, auto typing, voice channel AFK, proxy settings, Discord media loading, notifications, and update management. Chrome DevTools Protocol (CDP) sessions connect directly to local Discord or Vesktop clients.
 
-Explore the codebase with [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Masterain98/discord-quest-helper)
+Explore the codebase with [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/EightiesL/discord-automation)
 
 ## 🔒 Security
 
