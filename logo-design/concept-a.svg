@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="tA">
+  <title id="tA">Discord Automator — The Auto-Check</title>
+  <g id="symbol" fill="#000000" transform="translate(0 22)">
+    <rect x="-41.54" y="-19" width="83.08" height="38" rx="19" transform="translate(76 142) rotate(45)"/>
+    <rect x="-83.66" y="-19" width="167.32" height="38" rx="19" transform="translate(148 107) rotate(-50.87)"/>
+    <polygon points="203,20 207.95,37.05 225,42 207.95,46.95 203,64 198.05,46.95 181,42 198.05,37.05"/>
+  </g>
+</svg>
