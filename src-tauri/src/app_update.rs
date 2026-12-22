@@ -36,10 +36,10 @@ enum Kind {
 impl Kind {
     fn asset(self, tag: &str) -> String {
         match self {
-            Self::Msi => format!("discord-quest-helper-Windows-x64-{tag}-setup.msi"),
-            Self::Portable => format!("discord-quest-helper-Windows-x64-{tag}-portable.zip"),
-            Self::MacApp => format!("discord-quest-helper-MacOS-arm64-{tag}.app.tar.gz"),
-            Self::AppImage => format!("discord-quest-helper-Linux-x86_64-{tag}.AppImage"),
+            Self::Msi => format!("discord-automator-Windows-x64-{tag}-setup.msi"),
+            Self::Portable => format!("discord-automator-Windows-x64-{tag}-portable.zip"),
+            Self::MacApp => format!("discord-automator-MacOS-arm64-{tag}.app.tar.gz"),
+            Self::AppImage => format!("discord-automator-Linux-x86_64-{tag}.AppImage"),
         }
     }
 }
@@ -172,7 +172,7 @@ impl Cache {
         for entry in entries.flatten() {
             let name = entry.file_name();
             let name = name.to_string_lossy();
-            if (name.starts_with("discord-quest-helper-") && Some(name.as_ref()) != kept.as_deref())
+            if (name.starts_with("discord-automator-") && Some(name.as_ref()) != kept.as_deref())
                 || name.starts_with("download-")
                 || (name == "ready.json" && kept.is_none())
             {
@@ -828,9 +828,9 @@ mod tests {
         let mut release: Release = serde_json::from_value(serde_json::json!({
             "tag_name": "0.14.0",
             "assets": [
-                {"name": "discord-quest-helper-Windows-x64-0.14.0-setup.msi", "size": 100},
-                {"name": "discord-quest-helper-Windows-x64-0.14.0-portable.zip", "size": 200},
-                {"name": "discord-quest-helper-Windows-x64-0.14.0-setup.msi.sig", "size": 300}
+                {"name": "discord-automator-Windows-x64-0.14.0-setup.msi", "size": 100},
+                {"name": "discord-automator-Windows-x64-0.14.0-portable.zip", "size": 200},
+                {"name": "discord-automator-Windows-x64-0.14.0-setup.msi.sig", "size": 300}
             ]
         }))
         .unwrap();
