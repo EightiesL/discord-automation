@@ -300,6 +300,7 @@
   .ui-button[data-variant='default']:active:not(:disabled) {
     transform: scale(0.97);
   }
+}
 
 /* View Transitions API - Theme Toggle Ripple Animation */
 /* Disable all default animations - we handle everything manually */
