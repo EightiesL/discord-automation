@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
   height: 100%;
   border-radius: var(--segment-radius, 0.625rem);
   background: hsl(var(--primary));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 3px 8px -3px hsl(var(--primary) / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
   transform-origin: center;
 }
 .animated-segments :deep([data-segment]) {

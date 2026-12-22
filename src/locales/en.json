@@ -2,7 +2,7 @@
   "general": {
     "title": "Discord Automator",
     "subtitle": "Dashboard for managing your Discord Quests",
-    "welcome": "Welcome to Discord Automator",
+    "dashboard": "Dashboard",
     "login_prompt": "Login with your Discord account to start managing your quests.",
     "theme": {},
     "logout": "Logout",

@@ -637,7 +637,7 @@ watch(() => questsStore.cdpPort, () => {
         <img src="/icons/logo.png" :alt="t('general.title')" class="h-12 w-12 select-none sm:h-14 sm:w-14" />
         <div>
           <h2 id="login-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {{ t('general.welcome') }}
+            {{ t('auth.login') }}
           </h2>
           <p class="mt-1 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
             {{ t('general.login_prompt') }}

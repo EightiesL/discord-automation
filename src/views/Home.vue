@@ -64,7 +64,7 @@
                         : 'border-border bg-background hover:bg-accent hover:text-accent-foreground'
                     )"
                   >
-                    🎬 {{ t('filter.video') }}
+                    <Video class="h-3 w-3 shrink-0" aria-hidden="true" /> {{ t('filter.video') }}
                   </button>
                   <button
                     @click="advancedFilters.types.play = !advancedFilters.types.play"
@@ -75,7 +75,7 @@
                         : 'border-border bg-background hover:bg-accent hover:text-accent-foreground'
                     )"
                   >
-                    🎮 {{ t('filter.play') }}
+                    <Gamepad2 class="h-3 w-3 shrink-0" aria-hidden="true" /> {{ t('filter.play') }}
                   </button>
                   <button
                     @click="advancedFilters.types.activity = !advancedFilters.types.activity"
@@ -86,7 +86,7 @@
                         : 'border-border bg-background hover:bg-accent hover:text-accent-foreground'
                     )"
                   >
-                    🎯 {{ t('filter.activity') }}
+                    <Activity class="h-3 w-3 shrink-0" aria-hidden="true" /> {{ t('filter.activity') }}
                   </button>
                 </div>
               </div>
@@ -103,7 +103,7 @@
                         : 'border-border bg-background hover:bg-accent hover:text-accent-foreground'
                     )"
                   >
-                    💎 {{ t('filter.orbs') }}
+                    <Star class="h-3 w-3 shrink-0" aria-hidden="true" /> {{ t('filter.orbs') }}
                   </button>
                   <button
                     @click="advancedFilters.rewards.avatarDecoration = !advancedFilters.rewards.avatarDecoration"
@@ -114,7 +114,7 @@
                         : 'border-border bg-background hover:bg-accent hover:text-accent-foreground'
                     )"
                   >
-                    🌟 {{ t('filter.decoration') }}
+                    <Sparkles class="h-3 w-3 shrink-0" aria-hidden="true" /> {{ t('filter.decoration') }}
                   </button>
                   <button
                     @click="advancedFilters.rewards.ingame = !advancedFilters.rewards.ingame"
@@ -125,7 +125,7 @@
                         : 'border-border bg-background hover:bg-accent hover:text-accent-foreground'
                     )"
                   >
-                    🎁 {{ t('filter.in_game') }}
+                    <Package class="h-3 w-3 shrink-0" aria-hidden="true" /> {{ t('filter.in_game') }}
                   </button>
                 </div>
               </div>
@@ -233,7 +233,7 @@
                         </Button>
                         <Button
                           :disabled="groupBusy || claimingQuest !== null || isBatchAccepting"
-                          class="bg-green-600 hover:bg-green-700 text-white gap-1.5"
+                          class="bg-primary hover:bg-secondary text-primary-foreground gap-1.5"
                           @click="claimReward(quest)"
                         >
                           <Loader2 v-if="claimingQuest === quest.id" class="w-4 h-4 animate-spin" />
@@ -242,12 +242,12 @@
                         </Button>
                         <span
                           v-if="claimedNoticeQuestId === quest.id"
-                          class="absolute top-full right-0 mt-1.5 whitespace-nowrap text-[11px] text-green-600 dark:text-green-400 notice-fade"
+                          class="absolute top-full right-0 mt-1.5 whitespace-nowrap text-[11px] text-muted-foreground notice-fade"
                         >
                           {{ t('home.claim_navigated') }}
                         </span>
                       </div>
-                       <span v-else-if="quest.user_status?.completed_at" class="self-center px-2 text-sm font-medium text-green-500">
+                       <span v-else-if="quest.user_status?.completed_at" class="self-center px-2 text-sm font-medium text-muted-foreground">
                         {{ t('home.completed') }}
                       </span>
                     </Transition>
@@ -374,7 +374,7 @@
           </DialogDescription>
         </DialogHeader>
         <div class="space-y-4 py-2">
-          <div class="p-3 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 rounded-md text-sm border border-yellow-500/20 space-y-1">
+          <div class="p-3 bg-accent rounded-md text-sm border border-accent-foreground space-y-1">
             <p>{{ t('game_sim.no_exe_hint') }}</p>
             <p>{{ t('game_sim.no_exe_custom_warning') }}</p>
           </div>
@@ -459,7 +459,7 @@
                   : t('dialog.complete_all_desc', { count: pendingBatchCompleteQuests.length })
                 }}
               </p>
-              <p v-if="batchCompleteType === 'all'" class="text-xs text-muted-foreground italic">
+              <p v-if="batchCompleteType === 'all'" class="text-xs text-muted-foreground">
                 {{ t('dialog.activity_excluded_notice') }}
               </p>
               <div class="border rounded-md p-3 bg-secondary/20 max-h-[300px] overflow-y-auto space-y-2 text-xs">
@@ -1338,8 +1338,8 @@ function getExpiryColor(dateStr: string | null | undefined): string {
   const diff = expires.getTime() - now.getTime()
   
   if (diff < 0) return 'text-destructive font-bold' // Expired
-  if (diff < 1000 * 60 * 60 * 24) return 'text-orange-500' // < 24h
-  return 'text-green-600'
+  if (diff < 1000 * 60 * 60 * 24) return 'text-muted-foreground' // < 24h
+  return 'text-muted-foreground'
 }
 
 function getExpiryText(dateStr: string | null | undefined): string {
